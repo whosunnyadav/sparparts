@@ -134,7 +134,7 @@ export default function CartPage() {
               </Link>
             </Button>
             <p className="text-xs text-center text-gray-400 mt-3">
-              🔒 Secure checkout powered by Razorpay
+              ✓ Cash on Delivery • No upfront payment
             </p>
           </div>
         </div>

@@ -70,23 +70,36 @@ export type OrderStatus =
   | 'cancelled'
 
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
+export type PaymentMethod = 'cod' | 'credit_card' | 'debit_card' | 'upi'
+
+// Local cart item (client-side)
+export interface LocalCartItem {
+  product: Product
+  quantity: number
+}
 
 export interface Order {
   id: string
   order_number: string
-  user_id: string
-  address_id: string
+  customer_name: string
+  customer_email: string
+  customer_phone: string
+  shipping_address: {
+    line1: string
+    line2?: string
+    city: string
+    state: string
+    pincode: string
+  }
   status: OrderStatus
   subtotal: number
   shipping_fee: number
   total: number
-  razorpay_order_id: string | null
-  razorpay_payment_id: string | null
+  payment_method: PaymentMethod
   payment_status: PaymentStatus
   notes: string | null
   created_at: string
   // joined
-  addresses?: Address
   order_items?: OrderItem[]
 }
 
@@ -94,6 +107,8 @@ export interface OrderItem {
   id: string
   order_id: string
   product_id: string
+  product_name: string
+  product_image: string | null
   quantity: number
   unit_price: number
   subtotal: number

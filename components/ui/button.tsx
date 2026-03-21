@@ -1,11 +1,13 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import { Slot } from '@radix-ui/react-slot'
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive'
   size?: 'sm' | 'md' | 'lg' | 'icon'
   loading?: boolean
+  asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -17,6 +19,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       loading = false,
       disabled,
       children,
+      asChild = false,
       ...props
     },
     ref
@@ -41,6 +44,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       md: 'h-10 px-4 text-sm gap-2',
       lg: 'h-12 px-6 text-base gap-2',
       icon: 'h-10 w-10',
+    }
+
+    if (asChild) {
+      return React.cloneElement(children as React.ReactElement, {
+        className: cn(base, variants[variant], sizes[size], className),
+        disabled: disabled || loading,
+        ...props,
+      })
     }
 
     return (

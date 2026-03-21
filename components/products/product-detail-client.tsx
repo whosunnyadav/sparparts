@@ -230,7 +230,7 @@ export function ProductDetailClient({ product, reviews }: Props) {
           {/* Trust badges */}
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100 text-center text-xs text-gray-500">
             <div className="flex flex-col items-center gap-1">
-              <span className="text-lg">🚚</span>Free delivery >₹499
+              <span className="text-lg">🚚</span>Free delivery {'>'}₹499
             </div>
             <div className="flex flex-col items-center gap-1">
               <span className="text-lg">✅</span>Genuine parts
